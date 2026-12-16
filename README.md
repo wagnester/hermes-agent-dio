@@ -50,6 +50,8 @@ Essa separação permite que o sistema controle quais ferramentas existem e como
 ### 1. Solicitação de Auditoria de Código (app.py)
 Com o agente ativo no terminal, foi solicitado que ele atuasse como especialista em AppSec para inspecionar o arquivo de autenticação app.py, identificar falhas críticas, explicar o cenário de exploração, apontar a técnica no MITRE ATT&CK e reescrever o código de forma segura.
 
+<img width="1309" height="885" alt="image" src="https://github.com/wagnester/hermes-agent-dio/blob/main/imagens/01.png" /> <img width="1309" height="885" alt="image" src="https://github.com/wagnester/hermes-agent-dio/blob/main/imagens/02.png" />
+
 ### 2. Diagnóstico de SQL Injection e Mapeamento MITRE ATT&CK
 O agente localizou o arquivo agent/app.py e identificou uma vulnerabilidade crítica de Injeção de SQL (SQL Injection) na rotina de login, onde os parâmetros de usuário e senha eram interpolados diretamente na query SQL — permitindo que um atacante manipulasse a lógica da consulta para contornar a autenticação ou extrair dados.
 
@@ -88,6 +90,7 @@ def fazer_login(usuario: str, senha: str) -> str:
 
     return "Acesso Permitido!" if resultado is not None else "Acesso Negado."
 ```
+<img width="1309" height="885" alt="image" src="https://github.com/wagnester/hermes-agent-dio/blob/main/imagens/03.png" /> <img width="1309" height="885" alt="image" src="https://github.com/wagnester/hermes-agent-dio/blob/main/imagens/04.png" />
 
 # 🛡️ Recomendações Adicionais para Produção
 Conforme apontado durante a revisão do agente, embora o vetor de SQL Injection tenha sido completamente mitigado com consultas parametrizadas, em um ambiente real de produção recomenda-se também:
