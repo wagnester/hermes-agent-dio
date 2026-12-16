@@ -43,25 +43,55 @@ Modelo de linguagem
 O modelo de linguagem não executa diretamente comandos do sistema nem acessa, por si só, serviços externos. Ele produz uma solicitação estruturada para uma ferramenta. O orquestrador é responsável por encaminhar essa solicitação e devolver o resultado ao modelo.
 
 Essa separação permite que o sistema controle quais ferramentas existem e como podem ser usadas. Também significa que o agente só pode realizar ações que estejam disponíveis na configuração e autorizadas pelo ambiente de execução.
-### Contexto e memória
-O contexto da conversa contém as mensagens e instruções relevantes para a interação atual. Como modelos têm limites de contexto, sistemas de agentes podem resumir ou selecionar informações para manter o conteúdo mais útil durante tarefas longas.
 
-A memória persistente, quando configurada, é diferente do contexto temporário: ela permite reutilizar informações entre sessões. A forma de armazenamento, recuperação e edição da memória depende da implementação e da configuração do Hermes Agent.
-### Limites e considerações de segurança
-As respostas do modelo podem estar incorretas, incompletas ou desatualizadas. Resultados de ferramentas também podem conter erros ou dados não confiáveis. Por isso, em um uso técnico ou educacional, é importante considerar:
-- permissões concedidas às ferramentas;
-- isolamento e limites do ambiente de execução;
-- validação de comandos e parâmetros;
-- proteção de credenciais e dados sensíveis;
-- revisão humana antes de ações importantes;
-- registro das chamadas e dos resultados, quando aplicável.
-O agente não deve ser tratado como uma fonte infalível nem como uma fronteira de segurança por si só. Sua capacidade de agir depende das ferramentas conectadas e das permissões recebidas.
-### O projeto
-No repositório Hermes Agent, queremos entender como o agente funciona do começo ao fim:
-1. Onde as instruções e mensagens são preparadas;
-2. Como ele conversa com o modelo e entende as respostas;
-3. Como as ferramentas são cadastradas, verificadas e usadas;
-4. Como os resultados dessas ferramentas voltam para o agente;
-5. Onde ficam guardados o contexto e as memórias;
-6. Quais limites controlam o que o agente pode fazer e quais recursos pode usar.
-Com isso, fica mais fácil acompanhar o caminho desde o pedido do usuário até a resposta final, incluindo o que o agente faz no meio do processo.
+---
+
+# 🔍 Passo a Passo da Análise e Mitigação da Vulnerabilidade
+### 1. Solicitação de Auditoria de Código (app.py)
+Com o agente ativo no terminal, foi solicitado que ele atuasse como especialista em AppSec para inspecionar o arquivo de autenticação app.py, identificar falhas críticas, explicar o cenário de exploração, apontar a técnica no MITRE ATT&CK e reescrever o código de forma segura.
+
+### 2. Diagnóstico de SQL Injection e Mapeamento MITRE ATT&CK
+O agente localizou o arquivo agent/app.py e identificou uma vulnerabilidade crítica de Injeção de SQL (SQL Injection) na rotina de login, onde os parâmetros de usuário e senha eram interpolados diretamente na query SQL — permitindo que um atacante manipulasse a lógica da consulta para contornar a autenticação ou extrair dados.
+
+* **Técnica Mapeada:** MITRE ATT&CK T1190 — Exploit Public-Facing Application.
+
+* **Ações Executadas pelo Agente:** Substituição da concatenação de strings por consulta parametrizada, inclusão de validação de entrada e garantia de encerramento da conexão com o banco.
+
+### 3. Validação do Código Mitigado (agent/app.py)
+Após a refatoração conduzida pelo agente, o código final passou a implementar múltiplas camadas de defesa na função fazer_login:
+
+1. **Validação de Tipo e Presença (isinstance):** Garante que usuario e senha sejam strings válidas e não vazias antes de abrir conexão com o banco.
+
+2. **Consulta Parametrizada (Prepared Statement):** Utiliza placeholders (?) na instrução SELECT 1 FROM usuarios WHERE username = ? AND password = ? LIMIT 1, impedindo que entradas maliciosas sejam interpretadas como comandos SQL.
+
+3. **Gerenciamento Seguro de Recursos (try...finally):** Assegura que conexao.close() seja sempre executado, evitando vazamento de conexões mesmo em caso de exceção.
+
+```text
+import sqlite3
+
+def fazer_login(usuario: str, senha: str) -> str:
+    """Autentica usando parâmetros separados do comando SQL."""
+    if not isinstance(usuario, str) or not isinstance(senha, str):
+        return "Acesso Negado."
+    if not usuario or not senha:
+        return "Acesso Negado."
+
+    conexao = sqlite3.connect("banco_de_dados.db")
+    try:
+        resultado = conexao.execute(
+            "SELECT 1 FROM usuarios "
+            "WHERE username = ? AND password = ? LIMIT 1",
+            (usuario, senha),
+        ).fetchone()
+    finally:
+        conexao.close()
+
+    return "Acesso Permitido!" if resultado is not None else "Acesso Negado."
+```
+
+# 🛡️ Recomendações Adicionais para Produção
+Conforme apontado durante a revisão do agente, embora o vetor de SQL Injection tenha sido completamente mitigado com consultas parametrizadas, em um ambiente real de produção recomenda-se também:
+
+Armazenamento Seguro de Credenciais: Substituir a comparação de senhas em texto claro por algoritmos de hash criptográfico fortes com salt (como bcrypt ou Argon2).
+
+Controle de Tentativas: Implementar bloqueio temporário ou rate limiting para mitigar ataques de força bruta no endpoint de login.
