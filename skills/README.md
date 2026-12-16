@@ -1,4 +1,4 @@
-# Skill: Vulnerability Analysis (`vulnerability-analysis`)
+# Vulnerability Analysis (`vulnerability-analysis`)
 
 Esta skill especializa o **Agent** para atuar como um mentor de cibersegurança durante revisões de código e avaliações de infraestrutura.
 
