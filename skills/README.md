@@ -9,3 +9,6 @@ Evitar respostas genéricas ou prematuras. Em vez de aplicar correções automá
 - Revisão de código-fonte em busca de falhas de segurança (ex.: SQL Injection, XSS, exposição de segredos).
 - Avaliação de servidores, containers ou configurações de rede.
 - Dúvidas sobre classificação de risco e priorização de correções.
+
+| `vulnerability-analysis` | `skills/vulnerability-analysis/SKILL.md` | Analisar vulnerabilidades em código ou infraestrutura, investigar contexto antes de agir e classificar impacto, probabilidade e severidade. |
+|---------------------------------------------|---------------------------------------|----------------------------------------|
