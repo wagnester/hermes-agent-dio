@@ -44,9 +44,6 @@ O modelo de linguagem não executa diretamente comandos do sistema nem acessa, p
 
 Essa separação permite que o sistema controle quais ferramentas existem e como podem ser usadas. Também significa que o agente só pode realizar ações que estejam disponíveis na configuração e autorizadas pelo ambiente de execução.
 
-### 📖 Fonte: 
-https://hermesagent.com/
-
 ---
 
 # 🔍 Passo a Passo da Análise e Mitigação da Vulnerabilidade
@@ -101,3 +98,13 @@ Conforme apontado durante a revisão do agente, embora o vetor de SQL Injection 
 Armazenamento Seguro de Credenciais: Substituir a comparação de senhas em texto claro por algoritmos de hash criptográfico fortes com salt (como bcrypt ou Argon2).
 
 Controle de Tentativas: Implementar bloqueio temporário ou rate limiting para mitigar ataques de força bruta no endpoint de login.
+
+---
+
+## 📚 Referências: 
+* https://hermesagent.com/
+* **MITRE ATT&CK — T1190 (Exploit Public-Facing Application):** documentação da técnica associada à exploração de vulnerabilidades em aplicações expostas para acesso inicial. (https://attack.mitre.org/techniques/T1190/)
+* **MITRE CWE-89 (SQL Injection):** definição técnica de *Improper Neutralization of Special Elements used in an SQL Command*, impactos e estratégias de mitigação. (https://cwe.mitre.org/data/definitions/89.html)
+* **OWASP SQL Injection Prevention Cheat Sheet:** guia oficial de prevenção com foco em consultas parametrizadas, uso de *allow-list* para elementos estruturais e princípio do menor privilégio no banco de dados.  (https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+* **OWASP Password Storage Cheat Sheet:** recomendações para armazenamento seguro de senhas com *salting*, *peppering* e algoritmos modernos de *hashing* (priorizando **Argon2id**, seguido de **scrypt**, e **bcrypt** apenas em ambientes legados onde os anteriores não estejam disponíveis). [Acessar guia oficial](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+* **OWASP Authentication Cheat Sheet:** boas práticas de autenticação e proteção contra ataques automatizados (força bruta, *password spraying* e *credential stuffing*). (https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
