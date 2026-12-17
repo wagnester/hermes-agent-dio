@@ -56,9 +56,9 @@ Com o agente ativo no terminal, foi solicitado que ele atuasse como especialista
 <img width="1309" height="885" alt="image" src="https://github.com/wagnester/hermes-agent-dio/blob/main/imagens/01.png" /> <img width="1309" height="885" alt="image" src="https://github.com/wagnester/hermes-agent-dio/blob/main/imagens/02.png" />
 
 ### 2. Diagnóstico de SQL Injection e Mapeamento MITRE ATT&CK
-O agente localizou o arquivo agent/app.py e identificou uma vulnerabilidade crítica de Injeção de SQL (SQL Injection) na rotina de login, onde os parâmetros de usuário e senha eram interpolados diretamente na query SQL — permitindo que um atacante manipulasse a lógica da consulta para contornar a autenticação ou extrair dados.
+O agente localizou o arquivo agent/app.py e identificou uma vulnerabilidade crítica de Injeção de SQL (SQL Injection) na rotina de login, onde os parâmetros de usuário e senha eram interpolados diretamente na query SQL permitindo que um atacante manipulasse a lógica da consulta para contornar a autenticação ou extrair dados.
 
-* **Técnica Mapeada:** MITRE ATT&CK T1190 — Exploit Public-Facing Application.
+* **Técnica Mapeada:** MITRE ATT&CK T1190 Exploit Public-Facing Application.
 
 * **Ações Executadas pelo Agente:** Substituição da concatenação de strings por consulta parametrizada, inclusão de validação de entrada e garantia de encerramento da conexão com o banco.
 
