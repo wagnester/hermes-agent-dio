@@ -44,7 +44,7 @@ O modelo de linguagem não executa diretamente comandos do sistema nem acessa, p
 
 Essa separação permite que o sistema controle quais ferramentas existem e como podem ser usadas. Também significa que o agente só pode realizar ações que estejam disponíveis na configuração e autorizadas pelo ambiente de execução.
 
-### Fonte: 
+### 📖 Fonte: 
 https://hermesagent.com/
 
 ---
